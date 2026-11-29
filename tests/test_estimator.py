@@ -89,3 +89,14 @@ def test_surrogates_detect_true_link_and_not_null():
 def test_bh_matches_hand_example():
     p = np.array([0.001, 0.008, 0.039, 0.041, 0.6])
     assert benjamini_hochberg(p, 0.05).tolist() == [True, True, False, False, False]
+
+
+def test_lag2_matches_brute_force_and_lag1_unchanged():
+    ts, vals, vt, rng = regular_window(seed=7)
+    w1 = build_window(vals, None, ts, vt, n_bins=3)
+    w1b = build_window(vals, None, ts, vt, n_bins=3, lag=1)
+    assert np.array_equal(te_matrix(w1), te_matrix(w1b), equal_nan=True)
+    w2 = build_window(vals, None, ts, vt, n_bins=3, lag=2)
+    assert len(w2.x_now) == 10 * 28            # 30 rows/day: 29 transitions, 28 with a 2-step chain
+    te2 = te_matrix(w2)
+    assert np.isclose(te2[0, 1], brute_cmi(w2.x_src[:, 0], w2.x_next[:, 1], w2.x_now[:, 1]))

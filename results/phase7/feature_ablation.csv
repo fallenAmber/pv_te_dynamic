@@ -1,0 +1,5 @@
+features,fa_per_month_dev,fa_per_month_test,E20_affected_max_s,E23_affected_max_s,E24_affected_max_s,injected_detected,injected_localized,injected_median_affected_s
+combined (locked),0.483,1.305,2.48,0.17,1.31,27/27,0/27,3.95
+degree only,0.483,1.522,1.71,0.33,1.09,27/27,0/27,3.97
+strength only,0.483,1.305,3.49,0.13,1.39,27/27,0/27,3.11
+turnover only,0.403,0.87,1.27,0.31,0.95,27/27,8/27,2.72

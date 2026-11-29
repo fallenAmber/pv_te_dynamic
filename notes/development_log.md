@@ -185,3 +185,32 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
   - The proposed method never crosses on sites 10 or 12 after onset, and crosses only weakly (2.48) for site 8, 51 days after onset.
 - **E24 onset is mis-specified.** The data-derived 11 Jun 2022 comes after the DKASC note of site 12 intermittent faults from Feb 2022, and scores were already elevated before the recorded onset. It is left unchanged because the event list was pre-specified; this is stated in the report.
 - **Outcome decision: C.** There is no improvement over PR. Network structure does change around events, but the proposed detector adds no practical warning, and localization (Outcome B) is not supported. Conditioning did not reduce held-out false alarms: the unconditional-TE network had 0.65 per month against 1.30 for conditional TE. Per-event notes are in `results/heldout/event_notes.md`.
+
+## 2026-11-29 (Phase 7 extensions, post-lock, locked settings only)
+
+All Phase 7 work comes after the lock. It changes no pre-specified setting and is reported as additional analysis. The conditioning ablation moved into Phase 6 and is reported there.
+
+- **Estimator change (backward compatible).** `te/estimator.py` gained a `lag` argument with default 1, needed for the lag sensitivity. A re-run of a stored conditional-TE window reproduces it exactly (TE and p-values), and a brute-force test covers lag 2.
+- **Null ablation** (`results/phase7/null_ablation.csv`): one global null against the locked weather-stratified null, with the same κ, m and q.
+  - Stratification never reduced held-out false alarms. Proposed: 1.30 vs 1.30 per month. Partial correlation: 1.09 stratified vs 0.22 global. Unconditional TE: 0.65 vs 0.22. PR: 0.43 vs 0.22.
+  - The weather-stratified null does not earn its place.
+- **Held-out fault injection** (`extensions/inject_heldout.py`, `injection_eval.py`, `figures/phase7_fault_injection_response.png`). 27 scenarios: step, gradual and intermittent faults × 10, 30 and 50% severity × M1_A, M3_A, M6_A, onset 2021-04-15, S = 2,999.
+  - A first run at S = 999 was stopped. Fewer surrogates in the injected windows alone would have changed BH edge admission there and faked a structural change.
+  - Detection counts are uninformative: every method except graph distance "detects" 27/27 because held-out false-alarm rates are about 1 per month. The figure therefore shows the affected system's response against the same systems and dates without injection.
+  - Proposed: 3.3–4.5 at every severity, against 3.45 without injection, so **no fault signal**. It localizes 0/27.
+  - PR: 3–31, rising with severity, against 1.9. Partial correlation: up to 4.8, against 0.5. Unconditional TE: up to 5.7 for gradual faults, against 1.75.
+  - Localized at 30–50% severity: PR in most scenarios, partial correlation in 8 of 18, pairwise ΔTE in 8 of 18, proposed in 0.
+- **Feature ablation** (`results/phase7/feature_ablation.csv`), locked κ and regime.
+  - Turnover only: the lowest false alarms (0.87 per month held-out) and the only variant that localizes any injected faults (8/27).
+  - Degree only, strength only and combined: 0/27.
+  - None responds to the real held-out events (affected-node maximum ≤ 3.5).
+  - Incident-edge turnover carries what little fault-specific signal the conditional-TE network has.
+- **Sensitivity** (`results/phase7/sensitivity.csv`), one setting at a time, S = 999. The base at S = 999 matches S = 2,999 (density 0.43 vs 0.45).
+  - Lag 2 and 3 lower density to 0.17 and 0.08, so coupling is mostly at lag 1.
+  - Bins 4 and z + temperature give empty networks (density 0), confirming the Phase 2 feasibility limits. Their large E20 scores are an artifact of standardizing changes in an empty network.
+  - No variant responds consistently to the three held-out events, so Outcome C is robust to these settings.
+- **PVDAQ replication** (`results/phase7/pvdaq_replication.json`, `figures/phase7_pvdaq_density.png`). 5 systems, 2018–2020, 100 windows. Conditioning uses an empirical clear-sky index because the site has no diffuse sensor.
+  - Weather-regime dependence replicates: conditional-TE density correlates with the window's clear-sky index (ρ = +0.44, against +0.61 at DKASC).
+  - Density peaks in each site's clear, dry season: Jun–Aug at Las Vegas, the southern winter at Alice Springs.
+  - Triangles lie inside the degree-preserving null in 100% of windows, which is nearly automatic with 5 nodes.
+  - R² of strength change on degree change is 0.59.

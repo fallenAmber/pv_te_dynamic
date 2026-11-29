@@ -54,10 +54,14 @@ class WindowData:
     slot: np.ndarray         # (T,) time-of-day slot of row n
     grid: np.ndarray         # (D, n_slots, N) codes at every retained sample, -1 where absent
     n_bins: int
+    x_src: np.ndarray | None = None   # (T, N) source codes at n + 1 - lag; None means x_now (lag 1)
+
+    def source(self) -> np.ndarray:
+        return self.x_now if self.x_src is None else self.x_src
 
 
 def build_window(values: np.ndarray, z: np.ndarray | None, timestamps, valid_transition: np.ndarray,
-                 n_bins: int, step_minutes: int = 15) -> WindowData:
+                 n_bins: int, step_minutes: int = 15, lag: int = 1) -> WindowData:
     """values: (R, N) node signal for the R retained rows of the window, in time order.
     z: (R, m) conditioning variables or None. The window's own rows define the bins.
     Conditioning columns are binned with n_bins each and combined into one code at n+1,
@@ -68,6 +72,14 @@ def build_window(values: np.ndarray, z: np.ndarray | None, timestamps, valid_tra
     R, N = values.shape
     codes = np.column_stack([equal_freq_codes(values[:, k], n_bins) for k in range(N)])
     rows = np.flatnonzero(valid_transition[:-1])
+    if lag > 1:   # source at n + 1 - lag: need an unbroken chain of lag - 1 earlier transitions
+        vt = np.asarray(valid_transition, dtype=bool)
+        chain = np.ones(len(vt), dtype=bool)
+        for d in range(1, lag):
+            prev = np.zeros(len(vt), dtype=bool)
+            prev[d:] = vt[:-d]
+            chain &= prev
+        rows = rows[chain[rows]]
     if z is not None:
         z = np.asarray(z, dtype=float).reshape(R, -1)
         ok = np.isfinite(z).all(axis=1)
@@ -85,7 +97,9 @@ def build_window(values: np.ndarray, z: np.ndarray | None, timestamps, valid_tra
     D, S = day_id.max() + 1, slot.max() + 1
     grid = np.full((D, S, N), -1, dtype=np.int64)
     grid[day_id, slot] = codes
-    return WindowData(codes[rows], codes[rows + 1], z_code, n_z, day_id[rows], slot[rows], grid, n_bins)
+    src_rows = rows - (lag - 1)
+    return WindowData(codes[rows], codes[rows + 1], z_code, n_z, day_id[src_rows], slot[src_rows], grid, n_bins,
+                      None if lag == 1 else codes[src_rows])
 
 
 def _pair_counts(src: np.ndarray, weight: np.ndarray | None, c: np.ndarray, y: np.ndarray,
@@ -106,7 +120,7 @@ def te_matrix(w: WindowData) -> np.ndarray:
     for j in range(N):
         src_idx = [i for i in range(N) if i != j]
         c = w.x_now[:, j] * w.n_z + w.z_code
-        cnt = _pair_counts(w.x_now[:, src_idx].T, None, c, w.x_next[:, j], b * w.n_z, b, (N - 1,))
+        cnt = _pair_counts(w.source()[:, src_idx].T, None, c, w.x_next[:, j], b * w.n_z, b, (N - 1,))
         out[src_idx, j] = cmi_from_counts(cnt)
     return out
 

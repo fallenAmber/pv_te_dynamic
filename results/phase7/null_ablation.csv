@@ -1,0 +1,13 @@
+method,null,fa_per_month_dev,fa_per_month_test,test_detected,affected_node_max_s_after
+proposed,stratified,0.483,1.305,3,"[2.48, 0.17, 1.31]"
+proposed,global,0.322,1.305,3,"[2.62, 0.08, 0.96]"
+pc_network,stratified,0.403,1.087,3,"[11.31, 0.87, 0.72]"
+pc_network,global,0.403,0.217,3,"[7.53, 1.03, 1.26]"
+ute_network,stratified,0.322,0.652,3,"[3.25, 3.07, 4.07]"
+ute_network,global,0.242,0.217,2,"[3.14, 1.85, 2.18]"
+pairwise_dte,stratified,0.242,0.435,3,"[3.95, 6.19, 2.26]"
+pairwise_dte,global,0.242,0.435,3,"[3.5, 5.97, 2.25]"
+pr,stratified,0.0,0.435,3,"[15.02, 14.74, 4.62]"
+pr,global,0.0,0.217,3,"[16.04, 10.36, 4.69]"
+graph_distance,stratified,0.0,0.0,0,
+graph_distance,global,0.0,0.0,0,
