@@ -120,3 +120,22 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
   - Degree and strength are highly collinear (R² of about 0.9), so the score effectively double-weights degree. The Phase 7 feature ablation (degree only, strength only, turnover only, combined) tests this.
   - Turnover stays in because it carries information beyond degree.
   - Carried to Phase 5: regime definitions to compare are kt variability (as planned), kt level and diffuse fraction.
+
+## 2026-11-29 (Phase 5)
+
+- **Detector** (`detection/core.py`). Every method produces a raw score l[t, i] and then goes through the same regime assignment, weather-stratified null (moving-block bootstrap, 4-window blocks) and alarm rules. κ, m, q, H and the regime definition are left for Phase 6.
+  - Local score: equal-weight sum of robust-z changes in in- and out-degree, in- and out-strength, and incident turnover between consecutive windows (t−1 → t, 7 days apart). Each component is standardized per node over event-free development windows.
+  - Plan ambiguity resolved: a site-wide alarm fires when at least q nodes exceed κ. Otherwise, local alarms fire for nodes above κ for m consecutive windows. Site-level methods alarm when s > κ for m consecutive windows.
+  - Regime definitions available to Phase 6: kt variability (as planned), kt level and diffuse fraction (from Phase 4), with 2 or 3 regimes at development quantiles.
+- **Null baseline.** 62 of the 101 development windows are event-free. Windows overlapping any event that touches the network, or the preceding window's span, are excluded; data-only outages and the planned cleaning are excluded too.
+- **Methods** (`detection/build_scores.py` → `results/detection/raw_scores.npz`):
+  - `proposed`: conditional TE.
+  - `pc_network`: the identical detector on partial correlation.
+  - `ute_network`: the identical detector on unconditional TE, for the Phase 7 ablation.
+  - `pairwise_dte`: the prior-pipeline pairwise ΔTE on unconditional TE; each node's score is the maximum robust-z over its incident pairs.
+  - `pr`: weather-corrected PR drop, following Dierauf et al. γ = −0.004/°C (generic), NOCT 45 °C, T_typ is the irradiance-weighted development mean. The reference is the median PR of windows 28–56 days earlier. Where the tilted sensor is out (12.9% of rows), irradiance on the tilt is modelled from GHI and DHI by isotropic transposition, fitted to the sensor on development rows (tilt 16°, azimuth 350°, median error 17 W/m²).
+  - `graph_distance`: Frobenius distance between consecutive conditional-TE effective-weight matrices.
+  - `graphscope`: compact MDL re-implementation (`baselines/graphscope.py`).
+- **GraphScope gate.** 22 change points in 101 development windows, so the segmentation is not trivial at 12 nodes. GraphScope is kept and Barnett & Onnela is not needed. It is parameter-free, so it has no κ to select. It changes segment about every 4.6 weeks on development data, which suggests it will tend to alarm on weather and seasonal changes.
+- **Tests:** 41 pass, covering alarm rules, regimes, the null, the local score and GraphScope on a synthetic change.
+- **Smoke test:** placeholder thresholds were run on development data only to confirm the pipeline runs for every method. These counts are not results.
