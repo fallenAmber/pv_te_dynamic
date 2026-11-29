@@ -1,0 +1,16 @@
+method,event,node,first_cross_lead_days,max_s_12wk_before,max_s_8wk_after,kappa
+proposed,E20,M4_A,-51.0,1.98,2.48,2.0
+proposed,E23,M7_A,,1.19,0.17,2.0
+proposed,E24,M5_B,,5.1,1.31,2.0
+pc_network,E20,M4_A,-23.0,0.86,11.31,2.5
+pc_network,E23,M7_A,22.0,2.71,0.87,2.5
+pc_network,E24,M5_B,19.0,10.28,0.72,2.5
+ute_network,E20,M4_A,-9.0,2.76,3.25,2.0
+ute_network,E23,M7_A,-55.0,1.5,3.07,2.0
+ute_network,E24,M5_B,12.0,7.1,4.07,2.0
+pairwise_dte,E20,M4_A,-9.0,0.4,3.95,2.5
+pairwise_dte,E23,M7_A,1.0,4.38,6.19,2.5
+pairwise_dte,E24,M5_B,,3.2,2.26,2.5
+pr,E20,M4_A,-9.0,1.9,15.02,2.5
+pr,E23,M7_A,-6.0,1.92,14.74,2.5
+pr,E24,M5_B,-16.0,12.32,4.62,2.5

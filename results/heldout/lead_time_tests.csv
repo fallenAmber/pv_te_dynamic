@@ -1,0 +1,7 @@
+vs,n_matched,test,p
+pc_network,3,descriptive (n < 6),
+ute_network,3,descriptive (n < 6),
+pairwise_dte,3,descriptive (n < 6),
+pr,3,descriptive (n < 6),
+graphscope,3,descriptive (n < 6),
+graph_distance,0,descriptive (n < 6),

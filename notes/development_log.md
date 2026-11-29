@@ -171,3 +171,17 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
 - **Real-event detections must be read against chance.** At the selected false-alarm rates, the chance that a random alarm lands in an event's 56-day detection window is about 0.59 for the proposed method, 0.80 for GraphScope and 0 for PR. `evaluation/heldout.py` reports this as `chance_detection_prob`.
 - **Held-out script** (`evaluation/heldout.py`) is written and dry-run on development data only. Lead times get a Wilcoxon test only if at least 6 matched events exist; otherwise they are reported descriptively. With 3 held-out events, the comparison will be descriptive.
 - **Locked:** this commit, tag `v1.0-locked`, 2026-11-29. The held-out run waits for the author's sign-off.
+
+## 2026-11-29 (Phase 6, held-out run)
+
+- **Run once** at `v1.0-locked`, with the author's sign-off: `evaluation/heldout.py --period test`. Outputs are in `results/heldout/` and `figures/heldout_E20.png`, `heldout_E23.png`, `heldout_E24.png`. No setting was changed afterwards.
+- **Pre-specified results.**
+  - Every method except graph distance "detected" 3/3, but at chance probabilities of 0.55–0.91.
+  - Localized: 0/3 for every method.
+  - False alarms per month: proposed 1.30 (development 0.48), PR 0.43 (development 0.00).
+  - Lead times are descriptive (n = 3).
+- **Exploratory, added after the run** (`evaluation/exploratory_affected_node.py`): the affected node's own score.
+  - PR crosses 6–16 days after onset on all three events and peaks at 15.0, 14.7 and 4.6.
+  - The proposed method never crosses on sites 10 or 12 after onset, and crosses only weakly (2.48) for site 8, 51 days after onset.
+- **E24 onset is mis-specified.** The data-derived 11 Jun 2022 comes after the DKASC note of site 12 intermittent faults from Feb 2022, and scores were already elevated before the recorded onset. It is left unchanged because the event list was pre-specified; this is stated in the report.
+- **Outcome decision: C.** There is no improvement over PR. Network structure does change around events, but the proposed detector adds no practical warning, and localization (Outcome B) is not supported. Conditioning did not reduce held-out false alarms: the unconditional-TE network had 0.65 per month against 1.30 for conditional TE. Per-event notes are in `results/heldout/event_notes.md`.
