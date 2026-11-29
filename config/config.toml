@@ -1,0 +1,124 @@
+# Single configuration file (ground rule 2). Every result must trace to a commit of this file.
+# Parameters marked "set in Phase N" are deliberately unset until that phase's decision gate.
+
+[data]
+raw_dir = "data/raw/dkasc"
+file_pattern = "Alice_Springs_{year}.csv"
+years = [2019, 2020, 2021, 2022]
+dev_years = [2019, 2020]        # decided 2026-11-29, see notes/development_log.md
+test_years = [2021, 2022]
+master_path = "data/analysis_master.parquet"
+events_path = "data/events.csv"
+
+[site]
+name = "DKASC Alice Springs"
+latitude = -23.7618
+longitude = 133.8748
+altitude_m = 547
+timezone = "Australia/Darwin"   # ACST, UTC+9:30, no daylight saving; checked against solar noon
+ghi_col = "101_DKA_WeatherStation_Global_Horizontal_Radiation"
+gti_col = "101_DKA_WeatherStation_Radiation_Global_Tilted"   # DKASC PR denominator; has long outages
+temp_col = "101_DKA_WeatherStation_Weather_Temperature_Celsius"
+
+# Capacities from the DKASC site list.
+# The 12 nodes, fixed by DKASC source ID rather than chosen by coverage,
+# so adding 2022 cannot change the node set. Source IDs from the DKASC download form.
+[[nodes]]
+node = "M1_A"
+source_id = 100
+site = "16A"
+capacity_kw = 2.0
+[[nodes]]
+node = "M2_C"
+source_id = 71
+site = "18"
+capacity_kw = 5.2
+[[nodes]]
+node = "M3_A"
+source_id = 90
+site = "14"
+capacity_kw = 5.4
+[[nodes]]
+node = "M4_A"
+source_id = 93
+site = "8"
+capacity_kw = 6.0
+[[nodes]]
+node = "M4_B"
+source_id = 69
+site = "17"
+capacity_kw = 6.3
+[[nodes]]
+node = "M4_C"
+source_id = 218             # Solibro 9A; raw column carries "_Phase_II". Source 99 (Solco) is empty 2019-2022.
+site = "9A"
+capacity_kw = 5.2
+[[nodes]]
+node = "M5_A"
+source_id = 70
+site = "3"
+capacity_kw = 5.0
+[[nodes]]
+node = "M5_B"
+source_id = 84
+site = "12"
+capacity_kw = 5.1
+[[nodes]]
+node = "M5_C"
+source_id = 106
+site = "11"
+capacity_kw = 5.0
+[[nodes]]
+node = "M6_A"
+source_id = 79
+site = "7"
+capacity_kw = 7.0
+[[nodes]]
+node = "M6_B"
+source_id = 92
+site = "13"
+capacity_kw = 5.3
+[[nodes]]
+node = "M7_A"
+source_id = 85
+site = "10"
+capacity_kw = 5.8
+
+[preprocessing]
+resample = "15min"              # mean of the 5-minute samples, left-labelled
+ghi_min = 100.0                 # W/m^2, daytime filter on the 15-minute mean
+node_signal_required = "power"  # rows need all 12 powers; PR may be missing (tilted pyranometer outages)
+p_valid_min_frac = -0.02        # power / capacity outside [min, max] is set missing
+p_valid_max_frac = 1.2
+pr_valid_min = 0.0              # recomputed PR = P / (capacity * GTI/1000) * 100; outside [min, max] set missing (not clipped)
+pr_valid_max = 150.0
+gti_min = 50.0                  # W/m^2; PR left missing when tilted irradiance is below this or missing
+interp_max_gap_rows = 4         # fill a missing run only if it is <= 4 rows (1 hour) and bounded within the same day
+clearsky_model = "ineichen"
+clearsky_offset_min = 5         # 15-min bin of samples at t, t+5, t+10 is centred at t+5
+kt_max = 1.5                    # clear-sky index above this is set missing (sensor or model artefact)
+
+# Windows excluded from estimation and from the detector null (weather data known bad).
+[[exclusions]]
+name = "weather_station_fault"
+start = "2020-03-06 00:00"
+end = "2020-03-10 23:59"
+reason = "DKASC notes: weather sensor power fault; conditioning variable z unreliable"
+
+[te]
+lag = 1                         # samples (15 min); first-order Markov specification
+window_days = "set in Phase 2"
+step_days = "set in Phase 2"
+n_bins = "set in Phase 2"
+conditioning = "set in Phase 2"
+n_surrogates = "set in Phase 2"
+surrogate = "circular_shift_whole_days"
+fdr_q = 0.05
+edge_weight = "effective_te"    # raw TE minus surrogate mean
+
+[detector]
+n_regimes = "set in Phase 5"
+kappa = "set in Phase 6"
+m = "set in Phase 6"
+q = "set in Phase 6"
+horizon_days = "set in Phase 6"

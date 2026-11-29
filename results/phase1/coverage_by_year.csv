@@ -1,0 +1,5 @@
+year,split,daytime_bins,retained_rows,valid_transitions,interpolated_rows,excluded_rows,pr_complete_rows,days_with_data,median_rows_per_day,ghi_coverage,temp_coverage,retained_share
+2019,dev,14665,14665,14287,0,0,8567,358,41.0,0.9757,0.9757,1.0
+2020,dev,14342,14342,13924,0,17,13695,360,40.0,0.9999,0.9998,1.0
+2021,test,13991,13991,13559,0,0,13440,351,40.0,0.9546,0.9546,1.0
+2022,test,14132,14132,13704,0,0,13415,358,40.0,0.9784,0.9784,1.0

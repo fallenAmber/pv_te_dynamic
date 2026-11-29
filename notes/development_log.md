@@ -1,0 +1,37 @@
+# Development log
+
+Every decision, with its reason, on the day it is made (ground rule 4). Move this file to `notes/development_log.md` in the project repository once it is branched.
+
+## 2026-11-29
+
+**Split decided: development 2019–2020, held-out test 2021–2022.**
+
+- The 12 network nodes are DKASC sites 3, 7, 8, 9A, 10, 11, 12, 13, 14, 16A, 17 and 18. The mapping comes from the source IDs in the DKASC download form; see `dkasc_node_map.md`.
+- Every device fault in the 2021 DKASC notes is on a site outside the network: sites 33 and 34, and the metering trip on sites 23–38. The remaining 2021 entries are data outages.
+- The data show two localized node faults in 2021–2022. Both were found by counting near-zero output while GHI was above 400 W/m²:
+  - Site 8 (M4_A) failed abruptly on 2021-09-11 and recovered on 2022-04-30. This fault is not in the 2021 notes.
+  - Site 10 (M7_A) dropped out intermittently from 2022-05-24, was at zero output 50% or more of the time from 2022-07-22, and reached 100% in Oct–Nov.
+  - Site 12 (M5_B) had weak intermittent dropouts from 2022-06-11, on only 7 days with 20% or more zero output.
+- The development years hold only site-wide outages (Nov 2019 HV outage, Jun 2020 power outage) and one undated node fault (site 17 inverter, replaced 2019-05-09).
+- Added `Alice_Springs_2022.csv` from DKASC (accessed 2026-11-29) to `pv_te_monitoring/data/dkasc/`. Its header is identical to 2021's, and all 12 nodes have complete daytime coverage in 2019–2022.
+- The weather station fault from 2020-03-06 to 2020-03-10 corrupts z. Exclude those windows from estimation and from the null.
+
+**Caveat logged.** I looked at the held-out years only to date these faults, using output dropouts and nothing else. No TE, network or detector output for 2021–2022 has been viewed. The onset dates were chosen to define events, not to tune anything.
+
+**Phase 1 build (same day).**
+
+- **Repository.** Created `pv_te_dynamic/` as a new git repository. `pv_te_monitoring_updated` is not a repository of its own: it sits inside the home-folder repository, which has no commits. Its `src/` and `tests/test_corrections.py` were copied in unchanged to keep the prior validated TE code for the Phase 2 prior-result check. Four copied tests were dropped because they import journal scripts that were not copied. Raw data is symlinked from `pv_te_monitoring/data/`, not copied.
+- **Environment.** `.venv` with Python 3.12, using the prior project's pinned numpy, pandas, scipy and matplotlib, plus pvlib 0.16.1, pyarrow and pytest.
+- **Fixed node set.** The 12 nodes are fixed by DKASC source ID in the config, instead of the prior "top 12 by coverage", so adding 2022 cannot change the node set.
+- **DKASC's PR column is not used.** It equals power ÷ (capacity × tilted irradiance), and the tilted pyranometer is missing for 68–100% of daytime bins in May–Oct 2019, 40% in Apr 2020, 34% in Feb 2021 and 28% in Jun 2022. During those gaps the PR column goes above 150% on every node at once. The prior pipeline clipped these values to 150, so the prior TE results carry identical saturated values across all nodes in those months; this includes the weeks around the Nov 2019 event.
+  - Decision: active power is the required node signal. PR is recomputed from power and tilted irradiance where tilted irradiance is at least 50 W/m², and left missing elsewhere (`pr_complete` flag).
+  - The node signal for TE (power, PR, or normalized power) is a Phase 2 feasibility decision.
+- **Gap rule changed from the prior pipeline.** A gap is filled only if the whole gap is 4 rows or fewer and lies inside one day; longer gaps stay missing. The prior pipeline filled the first 4 rows of any gap. On the real data no power or temperature value needed filling, so this has no effect.
+- **Result.** 57,130 daytime rows (2019: 14,665; 2020: 14,342; 2021: 13,991; 2022: 14,132), all daytime bins kept. 55,474 valid transitions. GHI and temperature cover 95–100% of astronomically daytime bins each year. `results/phase1/coverage_by_year.csv` has the full table.
+- **Clear-sky index.** Ineichen with default turbidity reads about 10% low here: the median kt on 53 clear days is 1.10, flat across hours. Morning and afternoon are symmetric at zero timestamp offset (1.10 vs 1.08), so timestamps are local ACST. A constant scale does not affect equal-frequency bins or variability regimes, so it was left as is.
+- **Weather-station fault (6–10 Mar 2020).** Only 17 daytime rows survive, all flagged `excluded`; the other days fall below the GHI filter.
+- **Another node fault found in development.** Site 17 (M4_B) is at near-zero output from the first day of the data until its inverter replacement on 9 May 2019. Its onset is before the study period, so it counts for localization only.
+- **Events.** `data/events.csv` lists 24 events with eligibility rules written into `preprocessing/build_events.py` before any TE or network output was viewed.
+  - Usable for early warning: development E05 (Nov 2019 HV outage) and E12 (Jun 2020 grid outage), both site-wide; test E20 (site 8), E23 (site 10) and E24 (site 12), all local.
+  - Usable for localization: E01 (development) and E20, E23, E24 (test).
+- **Open issue for Phases 5–6.** The development years have no local fault with an observed onset, so the local-alarm parameters (κ, m, q) cannot be tuned on real development events. They need injected faults in development windows, which moves part of the fault injection from Phase 7 into Phase 6.

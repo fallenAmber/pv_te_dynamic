@@ -1,0 +1,102 @@
+{
+  "git_commit": "HEAD",
+  "config_sha256": "57828f02182e5933b0f9cf11f300cffeb9aacfe0578bfd49af2cecf5ac3f41f3",
+  "inputs": {
+    "Alice_Springs_2019.csv": "4ce482c35a47f62af2b0b6340a56d8e6572323e96c45e09542aaa6fea8575148",
+    "Alice_Springs_2020.csv": "04647e97164523429f363540a4d1332fcffeb695a5d04d4a3a9d2f36f0067658",
+    "Alice_Springs_2021.csv": "a870b6f0429ed4f43115f545cef9b54060ba8612dd2c9d294ed833b78f574fd1",
+    "Alice_Springs_2022.csv": "3baa3a97a41393d966796718b2a50e603d53fe523e04592e193e2540444b2360"
+  },
+  "output_sha256": "b51ef417893e17076d06e363224b55368f253406457de4c54730284d9c2b1c6e",
+  "rows": 57130,
+  "versions": {
+    "python": "3.12.12",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "pvlib": "0.16.1"
+  },
+  "stats": {
+    "met_coverage": {
+      "ghi": {
+        "2019": 0.9757,
+        "2020": 0.9999,
+        "2021": 0.9546,
+        "2022": 0.9784
+      },
+      "temp": {
+        "2019": 0.9757,
+        "2020": 0.9998,
+        "2021": 0.9546,
+        "2022": 0.9784
+      }
+    },
+    "daytime_bins": {
+      "2019": 14665,
+      "2020": 14342,
+      "2021": 13991,
+      "2022": 14132
+    },
+    "power_out_of_range": {
+      "p_M1_A": 0,
+      "p_M2_C": 0,
+      "p_M3_A": 0,
+      "p_M4_A": 0,
+      "p_M4_B": 0,
+      "p_M4_C": 0,
+      "p_M5_A": 0,
+      "p_M5_B": 0,
+      "p_M5_C": 0,
+      "p_M6_A": 0,
+      "p_M6_B": 0,
+      "p_M7_A": 0
+    },
+    "missing_before_fill": {
+      "p_M1_A": 0,
+      "p_M2_C": 0,
+      "p_M3_A": 0,
+      "p_M4_A": 0,
+      "p_M4_B": 0,
+      "p_M4_C": 0,
+      "p_M5_A": 0,
+      "p_M5_B": 0,
+      "p_M5_C": 0,
+      "p_M6_A": 0,
+      "p_M6_B": 0,
+      "p_M7_A": 0,
+      "temp": 0,
+      "gti": 7382
+    },
+    "filled": {
+      "p_M1_A": 0,
+      "p_M2_C": 0,
+      "p_M3_A": 0,
+      "p_M4_A": 0,
+      "p_M4_B": 0,
+      "p_M4_C": 0,
+      "p_M5_A": 0,
+      "p_M5_B": 0,
+      "p_M5_C": 0,
+      "p_M6_A": 0,
+      "p_M6_B": 0,
+      "p_M7_A": 0,
+      "temp": 0,
+      "gti": 15
+    },
+    "pr_missing": {
+      "pr_M1_A": 7392,
+      "pr_M2_C": 7394,
+      "pr_M3_A": 7394,
+      "pr_M4_A": 7392,
+      "pr_M4_B": 7395,
+      "pr_M4_C": 7395,
+      "pr_M5_A": 7393,
+      "pr_M5_B": 7393,
+      "pr_M5_C": 7394,
+      "pr_M6_A": 7659,
+      "pr_M6_B": 7394,
+      "pr_M7_A": 7744
+    },
+    "dropped_rows": {},
+    "kt_missing": 189
+  }
+}

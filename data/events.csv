@@ -1,0 +1,25 @@
+event_id,start_time,end_time,systems_affected,nodes_affected,event_type,scope,planned,physical,onset_source,usable_for_early_warning,usable_for_localization,split,reason,source
+E01,2019-01-01 00:00,2019-05-09 10:45,17,M4_B,inverter failure,local,False,True,data,False,True,dev,Zero output from first day of data until replacement; onset before study period,DKASC notes p4 + data
+E02,2019-04-24 00:00,2019-05-03 23:59,22,,tracker maintenance,other_site,True,True,notes,False,False,dev,Not a node,DKASC notes p4
+E03,2019-05-08 13:30,2019-05-08 15:00,26,,inverter replacement,other_site,True,True,notes,False,False,dev,Not a node,DKASC notes p4
+E04,2019-05-25 00:00,2019-12-20 09:00,28,,string outage,other_site,False,True,notes,False,False,dev,Not a node,DKASC notes p4
+E05,2019-11-12 12:00,2019-11-19 20:00,all,all,HV transformer outage,site_wide,False,True,notes,True,False,dev,Unplanned; all PV offline,DKASC notes p4
+E06,2019-11-15 00:00,2019-11-22 23:59,all,all,annual array cleaning,site_wide,True,True,notes,False,False,dev,Planned; PR step expected; overlaps E05; exact times in DKASC attachment,DKASC notes p4
+E07,2019-11-23 17:00,2019-11-23 17:30,all,all,town network outage,site_wide,False,True,notes,False,False,dev,Under one hour,DKASC notes p4
+E08,2020-03-06 00:00,2020-03-10 23:59,weather station,,weather sensor fault,weather,False,False,notes,False,False,dev,Corrupts z; windows excluded via config,DKASC notes p4
+E09,2020-04-05 00:00,2020-04-17 23:59,23-39,,network issue,other_site,False,False,notes,False,False,dev,Data only; not nodes,DKASC notes p4
+E10,2020-04-14 14:00,2020-04-15 17:00,all,all,full data outage,data_only,True,False,notes,False,False,dev,Data gap from remediation,DKASC notes p4
+E11,2020-05-18 00:00,,28,,site removed,other_site,True,True,notes,False,False,dev,Not a node,DKASC notes p3
+E12,2020-06-24 09:20,2020-06-26 17:00,all,all,general power outage,site_wide,False,True,notes,True,False,dev,Unplanned grid outage,DKASC notes p3
+E13,2020-07-16 10:20,2020-07-16 11:00,all,all,network switch replacement,data_only,True,False,notes,False,False,dev,Data gap,DKASC notes p3
+E14,2021-01-27 00:00,2021-02-10 23:59,all,all,network data outage,data_only,False,False,notes,False,False,test,Data lost; PV kept generating,DKASC notes p3
+E15,2021-03-09 00:00,2021-03-26 23:59,34,,AC breaker trips,other_site,False,True,notes,False,False,test,Not a node,DKASC notes p3
+E16,2021-03-24 00:00,,33,,inverter shutdown,other_site,False,True,notes,False,False,test,Not a node,DKASC notes p3
+E17,2021-06-02 00:00,2021-06-15 23:59,34,,AC line fault,other_site,False,True,notes,False,False,test,Not a node,DKASC notes p3
+E18,2021-08-19 00:00,2021-08-23 23:59,23-38,,metering breaker trip,other_site,False,False,notes,False,False,test,Data only; not nodes,DKASC notes p3
+E19,2021-08-30 16:00,2021-09-01 09:00,all,all,network and UPS failure,data_only,False,False,notes,False,False,test,Monitoring data loss,DKASC notes p2
+E20,2021-09-11 00:00,2022-04-29 23:59,8,M4_A,inverter failure (abrupt),local,False,True,data,True,True,test,Onset from data; not in 2021 notes; replacement noted May 2022,DKASC notes p2 + data
+E21,2021-09-03 00:00,2021-12-10 23:59,1A 1B 2 5 22 33,,"inverters, trackers, cable",other_site,False,True,notes,False,False,test,Not nodes,DKASC notes p3
+E22,2022-04-27 00:00,2022-04-29 17:00,all,all,UPS outage,data_only,False,False,notes,False,False,test,Data gap,DKASC notes p2
+E23,2022-05-24 00:00,2022-12-15 23:59,10,M7_A,"intermittent inverter loss, worsening",local,False,True,data,True,True,test,First dropouts 24 May; >=50% zero output from 22 Jul; replaced Dec 2022,DKASC notes p2 + p1 + data
+E24,2022-06-11 00:00,2022-12-15 23:59,12,M5_B,"intermittent inverter loss, weak",local,False,True,data,True,True,test,Only 7 days with >=20% zero output,DKASC notes p2 + p1 + data
