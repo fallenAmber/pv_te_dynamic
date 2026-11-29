@@ -62,3 +62,5 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
   - Confirmed with exact p-values on development data (26 windows): edge density 42%, stability ρ = 0.43, median plug-in bias 0.078 bits (removed by effective TE).
   - Cost is about 5 s per window, roughly 18 minutes per sequence.
   - Trade-off: 28-day windows coarsen lead-time resolution. The site 10 decline (about 2 months) fits; the abrupt site 8 failure will mostly test localization.
+
+- **Phase 2 settings locked** (same day, author approved): power ÷ GHI, 28-day windows with a 7-day step, 3 bins, z = (kt, diffuse fraction), S = 2,999, q = 0.05. Tagged `phase2-estimator-locked`. This is not the Phase 6 pre-specification tag.

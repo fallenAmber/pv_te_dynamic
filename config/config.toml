@@ -108,7 +108,7 @@ reason = "DKASC notes: weather sensor power fault; conditioning variable z unrel
 
 [te]
 lag = 1                         # samples (15 min); first-order Markov specification
-# Phase 2 decision gate (2026-11-29), PROPOSED pending author sign-off; evidence in results/phase2/.
+# Phase 2 decision gate, LOCKED 2026-11-29 (author approved); evidence in results/phase2/.
 node_signal = "power_over_ghi"  # power / GHI; raw power hides system-specific variation (synthetic check)
 window_days = 28                # smallest window with >= ~4.5 samples per joint cell for this conditioning set
 step_days = 7
