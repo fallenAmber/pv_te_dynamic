@@ -1,0 +1,8 @@
+method,pseudo_events,empirical_chance,poisson_chance
+proposed,144,1.0,0.909
+pc_network,144,0.91,0.865
+ute_network,144,0.729,0.699
+pairwise_dte,144,0.688,0.551
+pr,144,0.736,0.551
+graphscope,144,1.0,0.798
+graph_distance,144,0.0,0.0

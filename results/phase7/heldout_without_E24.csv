@@ -1,0 +1,8 @@
+method,events,detected,localized,median_lead_days
+graph_distance,2,0,0,
+graphscope,2,2,0,10.0
+pairwise_dte,2,2,0,-0.5
+pc_network,2,2,0,20.5
+pr,2,2,0,10.0
+proposed,2,2,0,24.0
+ute_network,2,2,0,3.0
