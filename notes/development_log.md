@@ -84,3 +84,39 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
 
   Conditioning roughly halves the TE edge density.
 - **Finding.** The partial-correlation network is complete in 82 of 202 windows. Same-time residual correlation remains after regressing on z, which may be shared weather not captured by (kt, diffuse fraction) or shared soiling. Its topology will therefore carry little information, and its detector will rely on weight changes. This must be stated when comparing it with TE in Phase 5.
+
+## 2026-11-29 (Phase 4, development windows only, 101 per sequence)
+
+- **Outputs.**
+  - Figures: `figures/phase4_node_heatmaps_{cte,ute,pc}.png` and `figures/phase4_global.png`.
+  - Tables: `results/phase4/{global_null,degree_dominance,events,weather_check}.csv`.
+  - Changes compare window t with t−4, so the two 28-day windows do not overlap.
+  - Triangles and degree correlation use the undirected projection, as stated in `networks/metrics.py`.
+- **Degree dominance (the professor's 12-node comment) is confirmed.**
+  - Conditional TE triangle counts lie inside the 95% band of a degree-preserving null in 86% of windows. The observed series tracks the null mean with R² = 0.985.
+  - Degree–degree correlation lies inside its null band in 88% of windows.
+  - Unconditional TE gives the same picture (90%, R² = 0.98). Partial correlation gives 55% for triangles, but it is mostly complete.
+  - So the higher-order structure here is what the degree sequence implies.
+  - Strength adds little beyond degree for conditional TE: R² of the strength change on the degree change is 0.87 (in) and 0.90 (out).
+  - Incident-edge turnover is partly separate: R² = 0.56 on the absolute degree change, and 27% of turnover is edge swaps at unchanged degree.
+- **Seasonal regime (new finding).** Conditional TE density follows the weather regime: about 0.1–0.2 in Dec–Mar and 0.5–0.8 in Apr–Oct, in both years.
+  - Spearman correlation with window mean clear-sky index is +0.61, with diffuse fraction −0.57, with temperature −0.50, with kt variability −0.35.
+  - Clearer, cooler windows carry more detectable coupling.
+  - Implication for Phase 5: the weather-stratified null should be able to define regimes by kt level or diffuse fraction, not only kt variability. The choice is made on development data in Phase 6, as the plan says.
+- **Events** (robust z above 3 against event-free development windows, maximum over the windows whose end falls in the 28 days after onset):
+
+  | Event | Expected | Conditional TE | Unconditional TE | Partial correlation |
+  |---|---|---|---|---|
+  | E01 site 17 inverter replaced (M4_B) | local | spread: M4_B plus 3 others | spread: M4_B plus 2 | **localized: M4_B only** |
+  | E05/E06 HV outage + cleaning (Nov 2019, overlapping) | site-wide | spread: 4 nodes | spread: 11 nodes, global turnover z = 4.6 | absent |
+  | E12 grid outage (Jun 2020) | site-wide | localized: M6_B only | spread: 4 nodes | absent |
+
+  Caveat: the Nov 2019 change coincides with the seasonal density drop, which recurs in Nov 2020 with no event, so it cannot be attributed to E05/E06. The two site-wide outages are mostly data gaps of 2–7 days inside 28-day windows.
+- **Expected signatures, verdict on development data.**
+  - Row 1 (local fault → the affected node changes): partly supported. The right node is flagged in all three sequences, but TE also flags other nodes. Only one local development event exists, and it is a recovery, not a fault.
+  - Row 2 (site-wide → many nodes change together): weakly supported for unconditional TE, inconclusive for conditional TE (E12 shows one node).
+  - Row 3 (weather change → change in unconditional TE and partial correlation, little in conditional TE): **rejected as stated**. The level of conditional TE density depends strongly on the weather regime. The 4-week changes track weather changes weakly in every sequence (|ρ| ≤ 0.23), and no more weakly for conditional TE than for the others.
+- **Decision gate.** Degree and strength carry most of the structural variation, so the detector uses the node-level local score as planned: equal weights on the standardized absolute changes in in- and out-degree, in- and out-strength, and incident turnover. The weights are not tuned (ground rule).
+  - Degree and strength are highly collinear (R² of about 0.9), so the score effectively double-weights degree. The Phase 7 feature ablation (degree only, strength only, turnover only, combined) tests this.
+  - Turnover stays in because it carries information beyond degree.
+  - Carried to Phase 5: regime definitions to compare are kt variability (as planned), kt level and diffuse fraction.

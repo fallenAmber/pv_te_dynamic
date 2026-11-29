@@ -1,0 +1,10 @@
+sequence,direction,r2_strength_change_on_degree_change,r2_turnover_on_abs_degree_change,share_turnover_not_from_degree
+cte,in,0.869,,
+cte,out,0.901,,
+cte,turnover,,0.556,0.273
+ute,in,0.485,,
+ute,out,0.481,,
+ute,turnover,,0.828,0.208
+pc,in,0.284,,
+pc,out,0.284,,
+pc,turnover,,0.595,0.333

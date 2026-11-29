@@ -1,0 +1,7 @@
+sequence,metric,windows,share_within_null_95,r2_obs_vs_degree_null_mean,median_obs,median_null
+cte,triangles,101,0.861,0.985,80.0,86.37
+cte,degree_corr,94,0.883,0.598,-0.242,-0.232
+ute,triangles,101,0.901,0.981,201.0,203.42
+ute,degree_corr,67,0.925,0.607,-0.198,-0.196
+pc,triangles,101,0.554,0.967,177.0,193.0
+pc,degree_corr,60,0.883,0.029,-0.214,-0.227

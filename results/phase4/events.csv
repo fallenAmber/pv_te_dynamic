@@ -1,0 +1,13 @@
+sequence,event,onset,expected,node,description,pattern,nodes_z_gt_3,n_nodes_z_gt_3,max_global_turnover_z,expected_node_flagged
+cte,E01,2019-05-09,local,M4_B,site 17 inverter replaced (node returns from zero output),spread,M4_B M5_A M6_B M7_A,4,0.13,True
+cte,E05,2019-11-12,site_wide,all,"HV transformer outage, all PV offline 7 days",spread,M5_A M5_C M6_A M6_B,4,1.56,
+cte,E06,2019-11-15,site_wide,all,annual cleaning (planned),spread,M5_A M5_C M6_A M6_B,4,1.56,
+cte,E12,2020-06-24,site_wide,all,general power outage,localized,M6_B,1,0.52,
+ute,E01,2019-05-09,local,M4_B,site 17 inverter replaced (node returns from zero output),spread,M1_A M4_B M7_A,3,0.31,True
+ute,E05,2019-11-12,site_wide,all,"HV transformer outage, all PV offline 7 days",spread,M1_A M2_C M3_A M4_B M4_C M5_A M5_B M5_C M6_A M6_B M7_A,11,4.59,
+ute,E06,2019-11-15,site_wide,all,annual cleaning (planned),spread,M1_A M2_C M3_A M4_B M4_C M5_A M5_B M5_C M6_A M6_B M7_A,11,4.59,
+ute,E12,2020-06-24,site_wide,all,general power outage,spread,M2_C M4_C M5_A M5_B,4,0.47,
+pc,E01,2019-05-09,local,M4_B,site 17 inverter replaced (node returns from zero output),localized,M4_B,1,1.85,True
+pc,E05,2019-11-12,site_wide,all,"HV transformer outage, all PV offline 7 days",absent,,0,-0.58,
+pc,E06,2019-11-15,site_wide,all,annual cleaning (planned),absent,,0,-0.58,
+pc,E12,2020-06-24,site_wide,all,general power outage,absent,,0,0.72,

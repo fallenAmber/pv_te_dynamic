@@ -1,0 +1,7 @@
+sequence,weather_change,spearman_with_edge_turnover,spearman_with_density_change
+cte,kt_variability,-0.014,0.057
+cte,diffuse_fraction,0.233,0.07
+ute,kt_variability,-0.088,-0.108
+ute,diffuse_fraction,0.213,0.017
+pc,kt_variability,0.108,0.226
+pc,diffuse_fraction,-0.229,-0.071
