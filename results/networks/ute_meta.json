@@ -1,0 +1,23 @@
+{
+  "sequence": "ute",
+  "git_commit": "b688dd98cdad8e648c8847e2f6d8229c4dfab9ae",
+  "config_sha256": "b2a7d4aa012be3ef604657850996dceb4c72074aa79cebffaf8ea0ce5adf169e",
+  "te_settings": {
+    "lag": 1,
+    "node_signal": "power_over_ghi",
+    "window_days": 28,
+    "step_days": 7,
+    "n_bins": 3,
+    "conditioning": [
+      "kt",
+      "dfrac"
+    ],
+    "n_surrogates": 2999,
+    "surrogate": "day_block_derangement",
+    "fdr_q": 0.05,
+    "edge_weight": "effective_te"
+  },
+  "n_windows": 202,
+  "skipped": 3,
+  "seconds": 314
+}

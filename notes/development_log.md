@@ -64,3 +64,23 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
   - Trade-off: 28-day windows coarsen lead-time resolution. The site 10 decline (about 2 months) fits; the abrupt site 8 failure will mostly test localization.
 
 - **Phase 2 settings locked** (same day, author approved): power ÷ GHI, 28-day windows with a 7-day step, 3 bins, z = (kt, diffuse fraction), S = 2,999, q = 0.05. Tagged `phase2-estimator-locked`. This is not the Phase 6 pre-specification tag.
+
+## 2026-11-29 (Phase 3)
+
+- **Sequences built** with the locked settings (`results/networks/{cte,ute,pc}.npz`; each stores raw weights, effective weights, surrogate means, p-values, adjacency and transition counts per window).
+  - 205 windows of 28 days, starting every 7 days from 2019-01-01. Each window is labelled by its end date.
+  - 3 windows were skipped for having less than 70% of days present. They start 2021-01-12, 2021-01-19 and 2021-01-26 and cover the 27 Jan – 10 Feb 2021 data outage, leaving 202 windows.
+  - The last window ends 2022-12-26, so 27–31 Dec 2022 fall in no window.
+  - Runtime: conditional TE 7 min, unconditional TE 5 min, partial correlation 0.5 min, on 8 workers. Each window has its own seed.
+  - A window that spans 2020/2021 is assigned to a split by its end date.
+- **Partial-correlation network** (`networks/partial_corr.py`). Each series is regressed on the same z, quadratic with interactions; the residuals are correlated at lag 0. Significance uses the same day-block derangements, with the p-values averaged over the two directions, and BH across the 66 pairs. Tests check that the shared driver is removed and residual coupling is detected.
+- **Check passed** (`results/phase3/edge_density_summary.csv`). Structural only, with no event-centred views.
+
+  | Sequence | Dev median density | Test median density | Windows above 95% density |
+  |---|---|---|---|
+  | Conditional TE | 0.45 | 0.26 | 0 |
+  | Unconditional TE | 0.85 | 0.80 | 9 (dev) |
+  | Partial correlation | 0.92 | 0.83 | 46 (dev), 36 (test) |
+
+  Conditioning roughly halves the TE edge density.
+- **Finding.** The partial-correlation network is complete in 82 of 202 windows. Same-time residual correlation remains after regressing on z, which may be shared weather not captured by (kt, diffuse fraction) or shared soiling. Its topology will therefore carry little information, and its detector will rely on weight changes. This must be stated when comparing it with TE in Phase 5.
