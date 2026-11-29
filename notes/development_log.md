@@ -139,3 +139,35 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
 - **GraphScope gate.** 22 change points in 101 development windows, so the segmentation is not trivial at 12 nodes. GraphScope is kept and Barnett & Onnela is not needed. It is parameter-free, so it has no κ to select. It changes segment about every 4.6 weeks on development data, which suggests it will tend to alarm on weather and seasonal changes.
 - **Tests:** 41 pass, covering alarm rules, regimes, the null, the local score and GraphScope on a synthetic change.
 - **Smoke test:** placeholder thresholds were run on development data only to confirm the pipeline runs for every method. These counts are not results.
+
+## 2026-11-29 (Phase 6, before the held-out run)
+
+- **Fault injection** (`detection/inject.py`, `results/detection/injected/`). 18 scenarios in event-free development periods: 3 fault types (30% step loss; gradual derating to 30% over 42 days; intermittent 1–3 h midday zero-output blocks on 20% → 80% of days) × 3 nodes (M1_A, M3_A, M6_A, on different meters and in no held-out event) × 2 onsets (2019-07-15, 2020-09-01). Each fault lasts 56 days.
+  - All 3 sequences were recomputed for the affected windows with the original per-window seeds, and all scores were rebuilt. Injected windows were removed from that scenario's null baseline. Runtime 19 min.
+- **Evaluation definitions** (`evaluation/metrics.py`).
+  - Detection: an alarm in [onset − H, onset + 28 d]. Lead = onset − first alarm.
+  - Localized: the first alarm is local and on the affected node.
+  - False alarms: alarm episodes that start outside every event interval, per event-free month.
+  - **H is fixed at 28 days, not selected.** Selecting H by detections only ever picks the largest; this deviates from the plan.
+  - **Injected faults count only alarms at or after onset.** An injected fault has no precursor, so an earlier alarm is a false alarm. I made this correction after a first selection run showed a median "lead" of +21 days on injected faults, which can only come from chance.
+- **Selection rule** (`detection/select.py`, identical for all methods). Among settings with at most 0.5 false-alarm episodes per event-free development month, maximize detections over 20 targets (18 injected plus real E05 and E12). Ties go to fewer false alarms, then more localizations, then larger κ, then larger m. Grid: regime feature {kt variability, kt level, diffuse fraction} × {2, 3} regimes × κ {2, 2.5, 3, 3.5, 4} × m {1, 2, 3} × q {3, 4, 6}.
+- **Selected** (`config/config.toml [detector.*]`, `results/phase6/`):
+
+  | Method | Regime | κ | m | q | Detected (of 20) | False alarms per month | Injected faults localized (of 18) |
+  |---|---|---|---|---|---|---|---|
+  | Proposed (conditional TE) | kt level, 2 | 2.0 | 1 | 3 | 20 | 0.48 | 2 |
+  | Partial-correlation network | diffuse fraction, 3 | 2.5 | 1 | 6 | 10 | 0.40 | 2 |
+  | Unconditional-TE network | kt level, 3 | 2.0 | 2 | 3 | 20 | 0.32 | 0 |
+  | Pairwise ΔTE | diffuse fraction, 2 | 2.5 | 1 | 3 | 20 | 0.24 | 2 |
+  | Weather-corrected PR | kt variability, 2 | 2.5 | 1 | 3 | 20 | 0.00 | 12 |
+  | Graph distance | kt level, 3 | 2.0 | 2 | – | 3 | 0.00 | – |
+  | GraphScope (no parameters) | – | – | – | – | 18 | 0.89 | – |
+
+- **Development finding, recorded before the held-out run.**
+  - The proposed method meets the false-alarm ceiling only at the bottom of the κ grid. After injection, its standardized score on the injected node peaks at a median of 1.5–2.0, below κ, so its injected "detections" come from other nodes or site-wide alarms. It localizes 2 of 18.
+  - PR scores the injected node at medians of 8–30 and localizes 12 of 18.
+  - Mechanism: equal-frequency binning is scale-invariant. A constant loss across a whole window leaves the bin codes unchanged, so only windows that straddle the onset, or faults that change the dynamics, can register in TE.
+  - On direct output-loss faults, the development evidence points to Outcome C. The held-out events (site 8 abrupt failure; sites 10 and 12 intermittent dropouts) are the real test.
+- **Real-event detections must be read against chance.** At the selected false-alarm rates, the chance that a random alarm lands in an event's 56-day detection window is about 0.59 for the proposed method, 0.80 for GraphScope and 0 for PR. `evaluation/heldout.py` reports this as `chance_detection_prob`.
+- **Held-out script** (`evaluation/heldout.py`) is written and dry-run on development data only. Lead times get a Wilcoxon test only if at least 6 matched events exist; otherwise they are reported descriptively. With 3 held-out events, the comparison will be descriptive.
+- **Locked:** this commit, tag `v1.0-locked`, 2026-11-29. The held-out run waits for the author's sign-off.

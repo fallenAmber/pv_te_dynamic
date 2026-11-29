@@ -1,0 +1,96 @@
+{
+  "rule": "max detection rate s.t. FA <= 0.5/month; H=28 d",
+  "n_targets": 20,
+  "selected": {
+    "proposed": {
+      "method": "proposed",
+      "feature": "kt_mean",
+      "n_regimes": 2,
+      "kappa": 2.0,
+      "m": 1,
+      "q": 3,
+      "fa_episodes": 6,
+      "fa_per_month": 0.4831746031746032,
+      "detected": 20,
+      "detection_rate": 1.0,
+      "localized_injected": 2,
+      "median_lead_days": -6.0
+    },
+    "pc_network": {
+      "method": "pc_network",
+      "feature": "dfrac_mean",
+      "n_regimes": 3,
+      "kappa": 2.5,
+      "m": 1,
+      "q": 6,
+      "fa_episodes": 5,
+      "fa_per_month": 0.40264550264550264,
+      "detected": 10,
+      "detection_rate": 0.5,
+      "localized_injected": 2,
+      "median_lead_days": -27.0
+    },
+    "ute_network": {
+      "method": "ute_network",
+      "feature": "kt_mean",
+      "n_regimes": 3,
+      "kappa": 2.0,
+      "m": 2,
+      "q": 3,
+      "fa_episodes": 4,
+      "fa_per_month": 0.32211640211640213,
+      "detected": 20,
+      "detection_rate": 1.0,
+      "localized_injected": 0,
+      "median_lead_days": -20.0
+    },
+    "pairwise_dte": {
+      "method": "pairwise_dte",
+      "feature": "dfrac_mean",
+      "n_regimes": 2,
+      "kappa": 2.5,
+      "m": 1,
+      "q": 3,
+      "fa_episodes": 3,
+      "fa_per_month": 0.2415873015873016,
+      "detected": 20,
+      "detection_rate": 1.0,
+      "localized_injected": 2,
+      "median_lead_days": -20.0
+    },
+    "pr": {
+      "method": "pr",
+      "feature": "kt_sd",
+      "n_regimes": 2,
+      "kappa": 2.5,
+      "m": 1,
+      "q": 3,
+      "fa_episodes": 0,
+      "fa_per_month": 0.0,
+      "detected": 20,
+      "detection_rate": 1.0,
+      "localized_injected": 12,
+      "median_lead_days": -7.0
+    },
+    "graph_distance": {
+      "method": "graph_distance",
+      "feature": "kt_mean",
+      "n_regimes": 3,
+      "kappa": 2.0,
+      "m": 2,
+      "q": 0,
+      "fa_episodes": 0,
+      "fa_per_month": 0.0,
+      "detected": 3,
+      "detection_rate": 0.15,
+      "localized_injected": 0,
+      "median_lead_days": -6.0
+    },
+    "graphscope": {
+      "method": "graphscope",
+      "fa_per_month": 0.8858201058201058,
+      "detected": 18,
+      "detection_rate": 0.9
+    }
+  }
+}

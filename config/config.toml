@@ -120,8 +120,51 @@ fdr_q = 0.05
 edge_weight = "effective_te"    # raw TE minus surrogate mean
 
 [detector]
-n_regimes = "set in Phase 5"
-kappa = "set in Phase 6"
-m = "set in Phase 6"
-q = "set in Phase 6"
-horizon_days = "set in Phase 6"
+horizon_days = 28                # fixed, not selected (selecting H by detections only ever picks the largest)
+fa_ceiling_per_month = 0.5       # selection rule: max detections s.t. false-alarm episodes <= 0.5 per event-free month
+# Selected 2026-11-29 on development data (results/phase6/selection_grid.csv, selected.json).
+
+[detector.proposed]
+feature = "kt_mean"
+n_regimes = 2
+kappa = 2.0
+m = 1
+q = 3
+
+[detector.pc_network]
+feature = "dfrac_mean"
+n_regimes = 3
+kappa = 2.5
+m = 1
+q = 6
+
+[detector.ute_network]
+feature = "kt_mean"
+n_regimes = 3
+kappa = 2.0
+m = 2
+q = 3
+
+[detector.pairwise_dte]
+feature = "dfrac_mean"
+n_regimes = 2
+kappa = 2.5
+m = 1
+q = 3
+
+[detector.pr]
+feature = "kt_sd"
+n_regimes = 2
+kappa = 2.5
+m = 1
+q = 3
+
+[detector.graph_distance]
+feature = "kt_mean"
+n_regimes = 3
+kappa = 2.0
+m = 2
+q = 0
+
+[detector.graphscope]
+parameter_free = true

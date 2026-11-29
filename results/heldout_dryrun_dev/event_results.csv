@@ -1,0 +1,15 @@
+method,event,node,detected,lead_days,localized
+proposed,E05,all,True,-6.0,False
+proposed,E12,all,True,16.0,False
+pc_network,E05,all,False,,False
+pc_network,E12,all,True,23.0,False
+ute_network,E05,all,True,-13.0,False
+ute_network,E12,all,True,-12.0,False
+pairwise_dte,E05,all,True,-27.0,False
+pairwise_dte,E12,all,True,2.0,False
+pr,E05,all,True,-13.0,False
+pr,E12,all,True,16.0,False
+graphscope,E05,all,True,1.0,False
+graphscope,E12,all,True,16.0,False
+graph_distance,E05,all,False,,False
+graph_distance,E12,all,False,,False
