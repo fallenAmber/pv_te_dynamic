@@ -35,3 +35,30 @@ Every decision, with its reason, on the day it is made (ground rule 4). Move thi
   - Usable for early warning: development E05 (Nov 2019 HV outage) and E12 (Jun 2020 grid outage), both site-wide; test E20 (site 8), E23 (site 10) and E24 (site 12), all local.
   - Usable for localization: E01 (development) and E20, E23, E24 (test).
 - **Open issue for Phases 5–6.** The development years have no local fault with an observed onset, so the local-alarm parameters (κ, m, q) cannot be tuned on real development events. They need injected faults in development windows, which moves part of the fault injection from Phase 7 into Phase 6.
+
+## 2026-11-29 (Phase 2)
+
+- **Estimator.** `te/estimator.py`: plug-in conditional TE for all 132 pairs at once, I(x_i(n); x_j(n+1) | x_j(n), z(n+1)). It uses equal-frequency bins fitted within each window (ties share a bin) and valid transitions only. Effective TE = observed TE − surrogate mean. Benjamini–Hochberg is applied across the 132 pairs. Tests compare it with brute-force counting.
+- **Surrogate method changed from the plan.** Whole-day circular shifts allow only D−1 distinct surrogates (13 for a 14-day window), so BH could never admit an edge. Replaced by day-block derangements: the source's days are permuted with no day left in place. Time of day is kept, so the source's daily shape is in the null while its alignment with the target and z is broken. Thousands of distinct surrogates are possible.
+- **Synthetic validation** (`figures/synthetic_validation.png`; 30 runs, 28 days, 3 bins, S = 499). Three systems share an irradiance driver, with one true link 1→3.
+  - Raw power: unconditional TE finds spurious edges on every pair (27–60% of runs), and conditional TE finds nothing, not even the true link. Three equal-frequency bins of raw power keep almost only the shared driver.
+  - Power ÷ irradiance with conditioning: the true link is found in 100% of runs and the spurious pairs in 0–3%, except the reverse pair 3→1 at 13%, a leak from coarse binning. The report should state this.
+- **Prior-result check** (`results/phase2/prior_result_check.json`). Unconditional TE, 6 bins, 2019–2021, Spearman correlation of net flow with the saved prior result:
+  - A, the prior pipeline as it was: 43,044 rows reproduced, ρ = 0.93, same top source (M1_A).
+  - B, A with the tilted-sensor outage rows dropped: ρ = 0.81.
+  - C1, new master, power: ρ = 0.88.
+  - C2, new master, power ÷ GHI: ρ = 0.73.
+  - Verdict: the hierarchy reproduces. The clipped-PR artifact contributes to it but does not create it. No stop needed.
+- **Node signal** (`results/phase2/feasibility_signal.csv`; 14 days, 3 bins, z = kt, S = 999).
+  - Power: 0% edge density. Power ÷ GHI: 34%. PR from tilted irradiance: 2%, but only 36 of 50 windows have it.
+  - On identical rows, power ÷ GHI still gives 36% against 11% for PR. Conditioning power ÷ GHI on the tilted/horizontal ratio drops it to 3%, so the extra edges come from a shared irradiance-geometry factor, not from the systems.
+  - Diffuse irradiance (DHI) is complete in 2019–2022, including Jun 2022 when the tilted sensor is out. Conditioning power ÷ GHI on (kt, diffuse fraction) gives 2% at 14 days with all 50 windows.
+  - DHI and diffuse fraction were added to the master. The new master hash is in the build metadata.
+- **Grid** (`results/phase2/feasibility_grid_power_over_ghi.csv`; windows of 7, 14, 21 and 28 days × 2, 3 and 4 bins × four conditioning sets, S = 199, z-score density).
+  - Diffuse-fraction conditioning only works with 3 or more bins; with 2 bins it is too coarse.
+  - Adding temperature leaves 1.5 samples per cell or fewer at every window length.
+  - With (kt, diffuse fraction) and 3 bins: 14 days gives 2.2 samples per cell and stability 0.25; 21 days gives 3.4 and 0.33; 28 days gives 4.5 and 0.44.
+- **Decision gate (proposed, pending author sign-off).** Power ÷ GHI; 28-day windows with a 7-day step; 3 bins; z = (kt, diffuse fraction) at n+1; S = 2,999 day-block derangements; q = 0.05.
+  - Confirmed with exact p-values on development data (26 windows): edge density 42%, stability ρ = 0.43, median plug-in bias 0.078 bits (removed by effective TE).
+  - Cost is about 5 s per window, roughly 18 minutes per sequence.
+  - Trade-off: 28-day windows coarsen lead-time resolution. The site 10 decline (about 2 months) fits; the abrupt site 8 failure will mostly test localization.

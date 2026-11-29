@@ -1,0 +1,86 @@
+[
+  {
+    "run": "A: prior pipeline as-was (clipped DKASC PR)",
+    "rows": 43044,
+    "spearman_net_vs_prior": 0.93,
+    "top_source": "M1_A",
+    "top_sink": "M5_A",
+    "net": {
+      "M1_A": 0.314,
+      "M7_A": 0.252,
+      "M2_C": 0.233,
+      "M5_B": 0.108,
+      "M5_C": 0.071,
+      "M3_A": -0.045,
+      "M4_B": -0.054,
+      "M6_A": -0.075,
+      "M4_C": -0.08,
+      "M6_B": -0.117,
+      "M4_A": -0.275,
+      "M5_A": -0.332
+    }
+  },
+  {
+    "run": "B: prior pipeline, tilted-sensor outage rows dropped",
+    "rows": 35919,
+    "spearman_net_vs_prior": 0.811,
+    "top_source": "M7_A",
+    "top_sink": "M5_A",
+    "net": {
+      "M7_A": 0.294,
+      "M1_A": 0.166,
+      "M6_A": 0.161,
+      "M5_B": 0.146,
+      "M2_C": 0.127,
+      "M5_C": 0.086,
+      "M4_C": 0.009,
+      "M3_A": -0.053,
+      "M4_B": -0.091,
+      "M6_B": -0.142,
+      "M4_A": -0.324,
+      "M5_A": -0.378
+    }
+  },
+  {
+    "run": "C1: new master, power",
+    "rows": 42998,
+    "spearman_net_vs_prior": 0.881,
+    "top_source": "M1_A",
+    "top_sink": "M6_A",
+    "net": {
+      "M1_A": 0.692,
+      "M7_A": 0.539,
+      "M3_A": 0.499,
+      "M5_C": 0.442,
+      "M2_C": 0.429,
+      "M5_B": 0.212,
+      "M6_B": 0.145,
+      "M4_C": -0.061,
+      "M4_B": -0.371,
+      "M4_A": -0.686,
+      "M5_A": -0.808,
+      "M6_A": -1.032
+    }
+  },
+  {
+    "run": "C2: new master, power / GHI",
+    "rows": 42998,
+    "spearman_net_vs_prior": 0.734,
+    "top_source": "M2_C",
+    "top_sink": "M5_A",
+    "net": {
+      "M2_C": 0.691,
+      "M1_A": 0.526,
+      "M4_B": 0.344,
+      "M7_A": 0.287,
+      "M3_A": 0.181,
+      "M5_C": 0.044,
+      "M5_B": -0.081,
+      "M6_B": -0.298,
+      "M4_C": -0.337,
+      "M6_A": -0.383,
+      "M4_A": -0.47,
+      "M5_A": -0.505
+    }
+  }
+]

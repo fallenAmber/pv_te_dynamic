@@ -44,7 +44,7 @@ def power_column(node: dict) -> str:
 
 def read_raw(cfg: dict) -> pd.DataFrame:
     site, nodes = cfg["site"], cfg["nodes"]
-    rename = {site["ghi_col"]: "ghi", site["gti_col"]: "gti", site["temp_col"]: "temp"}
+    rename = {site["ghi_col"]: "ghi", site["gti_col"]: "gti", site["dhi_col"]: "dhi", site["temp_col"]: "temp"}
     for n in nodes:
         rename[power_column(n)] = f"p_{n['node']}"
     parts = []
@@ -120,7 +120,7 @@ def build(cfg: dict) -> tuple[pd.DataFrame, dict]:
     stats["power_out_of_range"] = {c: int(bad_p[c].sum()) for c in p_cols}
     day[p_cols] = day[p_cols].mask(bad_p)
 
-    fill_cols = p_cols + ["temp", "gti"]
+    fill_cols = p_cols + ["temp", "gti", "dhi"]
     missing_before = day[fill_cols].isna()
     for c in fill_cols:
         day[c] = fill_short_gaps(day[c], p["interp_max_gap_rows"])
@@ -135,6 +135,7 @@ def build(cfg: dict) -> tuple[pd.DataFrame, dict]:
         day[f"pr_{n}"] = pr.where(gti_ok & pr.between(p["pr_valid_min"], p["pr_valid_max"]))
     stats["pr_missing"] = {c: int(day[c].isna().sum()) for c in pr_cols}
 
+    day["dfrac"] = (day["dhi"] / day["ghi"]).clip(0, 1.2)   # diffuse fraction
     required = p_cols + ["ghi", "temp"]
     keep = day[required].notna().all(axis=1)
     stats["dropped_rows"] = day[~keep].groupby(day.index[~keep].year).size().to_dict()
@@ -155,7 +156,7 @@ def build(cfg: dict) -> tuple[pd.DataFrame, dict]:
     for ex in cfg.get("exclusions", []):
         m.loc[ex["start"]:ex["end"], "excluded"] = True
 
-    col_order = ["split", "ghi", "ghi_clearsky", "kt", "gti", "temp", *p_cols, *pr_cols,
+    col_order = ["split", "ghi", "ghi_clearsky", "kt", "dhi", "dfrac", "gti", "temp", *p_cols, *pr_cols,
                  "valid_transition", "interpolated", "gti_available", "pr_complete", "excluded"]
     m = m[col_order]
     m.index.name = "timestamp"

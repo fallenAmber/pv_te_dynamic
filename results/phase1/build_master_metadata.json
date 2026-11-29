@@ -1,13 +1,13 @@
 {
-  "git_commit": "6dbc5a20c2e3f2da23e38934a359ddfded90cbb7",
-  "config_sha256": "57828f02182e5933b0f9cf11f300cffeb9aacfe0578bfd49af2cecf5ac3f41f3",
+  "git_commit": "c9c42a81c3ec72fc1b80cf940e6540d84e47e13f",
+  "config_sha256": "86cf577cf1c2367eb0fcf1aecfeeebbacee27a5d083fc1017408411498f58700",
   "inputs": {
     "Alice_Springs_2019.csv": "4ce482c35a47f62af2b0b6340a56d8e6572323e96c45e09542aaa6fea8575148",
     "Alice_Springs_2020.csv": "04647e97164523429f363540a4d1332fcffeb695a5d04d4a3a9d2f36f0067658",
     "Alice_Springs_2021.csv": "a870b6f0429ed4f43115f545cef9b54060ba8612dd2c9d294ed833b78f574fd1",
     "Alice_Springs_2022.csv": "3baa3a97a41393d966796718b2a50e603d53fe523e04592e193e2540444b2360"
   },
-  "output_sha256": "b51ef417893e17076d06e363224b55368f253406457de4c54730284d9c2b1c6e",
+  "output_sha256": "9d68f4398369cc5733ce6e5352b99c6b2ce22085c08c5ac56d337c13317a3867",
   "rows": 57130,
   "versions": {
     "python": "3.12.12",
@@ -64,7 +64,8 @@
       "p_M6_B": 0,
       "p_M7_A": 0,
       "temp": 0,
-      "gti": 7382
+      "gti": 7382,
+      "dhi": 0
     },
     "filled": {
       "p_M1_A": 0,
@@ -80,7 +81,8 @@
       "p_M6_B": 0,
       "p_M7_A": 0,
       "temp": 0,
-      "gti": 15
+      "gti": 15,
+      "dhi": 0
     },
     "pr_missing": {
       "pr_M1_A": 7392,

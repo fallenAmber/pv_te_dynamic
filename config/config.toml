@@ -18,6 +18,7 @@ altitude_m = 547
 timezone = "Australia/Darwin"   # ACST, UTC+9:30, no daylight saving; checked against solar noon
 ghi_col = "101_DKA_WeatherStation_Global_Horizontal_Radiation"
 gti_col = "101_DKA_WeatherStation_Radiation_Global_Tilted"   # DKASC PR denominator; has long outages
+dhi_col = "101_DKA_WeatherStation_Diffuse_Horizontal_Radiation"   # complete 2019-2022
 temp_col = "101_DKA_WeatherStation_Weather_Temperature_Celsius"
 
 # Capacities from the DKASC site list.
@@ -107,12 +108,14 @@ reason = "DKASC notes: weather sensor power fault; conditioning variable z unrel
 
 [te]
 lag = 1                         # samples (15 min); first-order Markov specification
-window_days = "set in Phase 2"
-step_days = "set in Phase 2"
-n_bins = "set in Phase 2"
-conditioning = "set in Phase 2"
-n_surrogates = "set in Phase 2"
-surrogate = "circular_shift_whole_days"
+# Phase 2 decision gate (2026-11-29), PROPOSED pending author sign-off; evidence in results/phase2/.
+node_signal = "power_over_ghi"  # power / GHI; raw power hides system-specific variation (synthetic check)
+window_days = 28                # smallest window with >= ~4.5 samples per joint cell for this conditioning set
+step_days = 7
+n_bins = 3
+conditioning = ["kt", "dfrac"]  # clear-sky index and diffuse fraction, both at n+1
+n_surrogates = 2999             # min p = 1/3000 < 0.05/132, so BH can admit a single edge
+surrogate = "day_block_derangement"   # whole-day circular shifts allow only D-1 surrogates; see development log
 fdr_q = 0.05
 edge_weight = "effective_te"    # raw TE minus surrogate mean
 

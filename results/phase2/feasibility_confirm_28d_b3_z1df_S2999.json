@@ -1,0 +1,17 @@
+{
+  "window_days": 28,
+  "n_bins": 3,
+  "cond": "z1_df",
+  "n_windows": 26,
+  "joint_cells": 243,
+  "median_T": 1090.0,
+  "median_samples_per_cell": 4.48559670781893,
+  "sparse_occupied_share": 0.5781822474864866,
+  "edge_density_emp": 0.42424242424242425,
+  "edge_density_z": 0.4621212121212121,
+  "stability_rho": 0.42752265813736284,
+  "median_te_eff": 0.015369526678837737,
+  "median_bias_bits": 0.07779136772055943,
+  "min_p": 0.0003333333333333333,
+  "signal": "power_over_ghi"
+}
