@@ -2,7 +2,7 @@
 
 Code, results and report for our SSIE 641 project (Advanced Topics in Network Science, SSIE, Binghamton University, Fall 2026).
 
-Md Tohidul Islam and Mazaher Kabiri
+Md Tohidul Islam
 
 ## The idea
 
