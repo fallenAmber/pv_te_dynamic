@@ -1,6 +1,6 @@
 # Development log
 
-Every decision, with its reason, on the day it is made (ground rule 4). Move this file to `notes/development_log.md` in the project repository once it is branched.
+Every decision, with its reason, on the day it is made.
 
 ## 2026-11-29
 
