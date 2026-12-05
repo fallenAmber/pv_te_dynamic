@@ -23,10 +23,6 @@ The networks still told us two things about the site:
 - With 12 nodes, degree explains most of the structure. Triangle counts and degree correlation follow degree-preserving random networks closely.
 - The number of edges we can detect follows the weather. Clear, dry weeks give far more edges than cloudy ones. A second site in Las Vegas shows the same pattern.
 
-The full story is in [`report/final_report.pdf`](report/final_report.pdf).
-
-![Method](report/figures/method_pipeline.png)
-
 ## What's in here
 
 ```
