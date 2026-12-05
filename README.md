@@ -39,7 +39,6 @@ tests/               unit tests
 results/             outputs of every step
 figures/             figures made by the scripts
 notes/               the dated development log and the node-to-site map
-report/              the final report and the script for the method figure
 ```
 
 `notes/development_log.md` records every decision on the day we made it, including the things that didn't work. If you want to know why a setting is what it is, start there.
